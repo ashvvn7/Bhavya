@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavya H | Advocate, Kasaragod</title>
+<meta name="description" content="Bhavya H, advocate practising civil and criminal law in Kasaragod.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--text:#f5efe7;--muted:#a39b91;--accent:#ff9a4d;--glass:rgba(16,12,9,.72);--line:#2a231c;
+--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:20;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:linear-gradient(#000,rgba(0,0,0,0))}
+.brand{font:600 18px var(--serif);text-decoration:none}
+nav{display:flex;gap:22px}
+nav button{background:none;border:0;color:var(--muted);font:500 15px var(--sans);cursor:pointer;transition:color .2s}
+nav button:hover,nav button.on{color:var(--accent)}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:30}
+
+#stage{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 40% 55% at 76% 45%,rgba(255,154,77,.17),transparent 70%)}
+#fig{position:absolute;right:5vw;top:8vh;width:min(72vh,48vw);aspect-ratio:600/700}
+#fig svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--accent);stroke-width:3;
+  stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px rgba(255,154,77,.45))}
+#photo{position:absolute;left:11.67%;top:7.14%;width:76.67%;height:87.14%;object-fit:cover;object-position:50% 20%;
+  border-radius:6.5%/5.6%;filter:brightness(.92) contrast(1.05)}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+
+.panel{position:fixed;left:6vw;top:50%;width:min(540px,46vw);z-index:5;opacity:0;pointer-events:none;
+  transform:translateY(-50%)}
+.hi{color:var(--muted);margin-bottom:6px}
+h1{font:800 clamp(64px,10vw,140px)/.92 var(--serif);letter-spacing:-.03em}
+h1 em{display:block;color:var(--accent);font-weight:400;font-size:.5em;margin-top:.1em}
+.role{font-size:20px;margin:24px 0 8px}
+.status{color:var(--muted);display:flex;gap:10px;align-items:center}
+.status i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+h2{font:600 clamp(30px,4vw,46px)/1.12 var(--serif);margin-bottom:16px}
+.glass{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.stats{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap}
+.stats b{display:block;font:800 34px var(--serif);color:var(--accent)}
+.stats small{color:var(--muted);font-size:13px}
+.card{margin-bottom:12px}
+.card h3{font:600 19px/1.3 var(--serif)}
+.card .org{color:var(--accent);font-size:15px}
+.card p{color:#d8d0c6;font-size:15px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips span{border:1px solid var(--line);background:var(--glass);padding:7px 15px;border-radius:999px;font-size:15px}
+.paper{background:#f5efe7;color:#17120d;border-radius:16px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.paper h3{font:800 22px var(--serif);margin:10px 0 4px}
+.paper h3:first-child{margin-top:0}
+.paper p{font-size:15px}
+.btn{display:inline-block;margin-top:18px;padding:11px 22px;border-radius:999px;background:#17120d;color:#f5efe7;text-decoration:none;font-weight:600;font-size:15px}
+.mail{font:600 clamp(20px,3vw,28px) var(--serif);color:var(--accent);text-decoration:none;word-break:break-all}
+.glass p{color:var(--muted);margin-top:8px}
+#contact{max-height:86vh;overflow-y:auto}
+#contact h2{font-size:clamp(24px,3vw,34px);margin-bottom:12px}
+form input,form select,form textarea{width:100%;margin-bottom:10px;padding:10px 14px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);border-radius:10px;color:var(--text);font:400 15px var(--sans)}
+form select option{background:#111;color:var(--text)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form .ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin-bottom:4px}
+form .ok input{width:auto;margin:4px 0 0}
+form .btn{background:var(--accent);color:#1a0f05;border:0;cursor:pointer;margin-top:8px}
+form small{display:block;color:var(--muted);font-size:12px;margin-top:12px;line-height:1.4}
+#msg{margin-top:10px;font-size:15px}
+.alt{margin:0 0 14px;font-size:15px}
+.alt .mail{font:600 16px var(--sans)}
+#hint{position:fixed;bottom:28px;left:6vw;color:var(--muted);font-size:14px;z-index:5;letter-spacing:.02em}
+
+@media (max-width:760px){
+  nav{display:none}
+  #fig{right:auto;left:50%;transform:translateX(-50%);top:64px;width:min(40vh,86vw)}
+  #stage{background:radial-gradient(ellipse 60% 30% at 50% 30%,rgba(255,154,77,.17),transparent 70%)}
+  .panel{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;padding:90px 20px 24px;
+    background:linear-gradient(transparent,#000 40%)}
+  h1{font-size:64px}
+  .card{padding:14px 16px;margin-bottom:8px}
+  .card p{display:none}
+  .glass{padding:16px}
+  #hint{left:20px;bottom:14px}
+  #contact{max-height:58vh}
+  form .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header>
+  <a class="brand" href="#" onclick="go('intro');return false">Bhavya H</a>
+  <nav id="nav">
+    <button data-go="intro">Home</button><button data-go="about">About</button>
+    <button data-go="work">Experience</button><button data-go="skills">Skills</button>
+    <button data-go="resume">Résumé</button><button data-go="contact">Contact</button>
+  </nav>
+</header>
+
+<div id="stage">
+  <div id="fig">
+  <img id="photo" src="photo.jpg" alt="Bhavya H, advocate">
+  <svg viewBox="0 0 600 700" aria-hidden="true">
+    <rect class="dr" id="frame" x="70" y="50" width="460" height="610" rx="30" pathLength="1" style="stroke-width:2"/>
+    <g id="sc"><circle class="dr" cx="300" cy="140" r="16" pathLength="1"/>
+    <path class="dr" d="M300 156V580" pathLength="1"/>
+    <path class="dr" d="M200 640H400L380 600H220Z M250 600Q300 570 350 600" pathLength="1"/>
+    <line class="dr" id="beam" x1="100" y1="170" x2="500" y2="170" pathLength="1"/>
+    <g id="pl"><path class="dr" d="M0 0L-80 200M0 0L80 200M-95 200Q0 275 95 200Z" pathLength="1"/></g>
+    <g id="pr"><path class="dr" d="M0 0L-80 200M0 0L80 200M-95 200Q0 275 95 200Z" pathLength="1"/></g>
+  </g>
+  </svg>
+  </div>
+</div>
+
+<section class="panel" id="intro" data-s="0" data-e="1.2">
+  <p class="hi st">Hi, I'm</p>
+  <h1 class="st">Bhavya<em>H</em></h1>
+  <p class="role st">Advocate · Civil and Criminal Law</p>
+  <p class="status st"><i></i>Kasaragod · Open to corporate and commercial law roles</p>
+</section>
+
+<section class="panel" id="about" data-s="1.5" data-e="2.9">
+  <div class="glass st">
+    <h2>I draft, research and represent.</h2>
+    <p>Advocate and AIBE-qualified legal professional practising civil and criminal law in Kasaragod. Skilled in legal drafting, legal research and client communication. Former Cluster Legal Manager at Hinduja Housing Finance. LL.B. and M.Com. graduate.</p>
+    <div class="stats">
+      <div><b>4</b><small>Legal internships</small></div>
+      <div><b>5</b><small>Languages</small></div>
+      <div><b>AIBE</b><small>Cleared, 2025</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="work" data-s="3.2" data-e="4.9" data-fx="fly">
+  <h2 class="st" data-fx="rise">Experience</h2>
+  <div class="glass card st"><h3>Advocate</h3><p class="org">District and Sub-District Courts, Kasaragod · Apr 2026 – Present</p><p>Civil and criminal practice: petitions, legal notices, pleadings, research and court representation.</p></div>
+  <div class="glass card st"><h3>Cluster Legal Manager</h3><p class="org">Hinduja Housing Finance, Bangalore · Oct 2025 – Mar 2026</p><p>MODT discharge deeds, indemnity deeds, title deed verification and compliance workflow.</p></div>
+  <div class="glass card st"><h3>Legal Intern</h3><p class="org">Four internships</p><p>Offices of Advocates K. Ganaraja, Abdul Nizar M.A and A. Amith, and Town Police Station, Kasaragod.</p></div>
+</section>
+
+<section class="panel" id="skills" data-s="5.2" data-e="6.3" data-fx="pop" data-step="0.045">
+  <h2 class="st" data-fx="rise">Skills and languages</h2>
+  <div class="chips">
+    <span class="st">Legal drafting</span><span class="st">Legal research</span><span class="st">Client communication</span>
+    <span class="st">Case study analysis</span><span class="st">MS Office</span><span class="st">Critical thinking</span>
+    <span class="st">Teamwork</span><span class="st">Time management</span>
+    <span class="st">English</span><span class="st">Kannada</span><span class="st">Malayalam</span><span class="st">Hindi</span><span class="st">Tamil</span>
+  </div>
+</section>
+
+<section class="panel" id="resume" data-s="6.6" data-e="7.6">
+  <div class="paper st" data-fx="drop">
+    <h3>Education</h3>
+    <p>LL.B., SDM Law College, Mangalore · 2022–2025<br>M.Com., Karnataka State Open University · 2023–2025<br>B.Com., Sharada College, Mangalore · 2019–2022</p>
+    <h3>Qualification</h3>
+    <p>All India Bar Examination (AIBE-20), Bar Council of India, 2025</p>
+    <a class="btn" href="Bhavya_2026_.pdf" download>Download résumé</a>
+  </div>
+</section>
+
+<section class="panel" id="contact" data-s="7.9" data-e="99">
+  <div class="glass st">
+    <h2>Need legal help? Tell me about your matter.</h2>
+    <p class="alt">Or email me directly: <a class="mail" href="mailto:bhavyah418@gmail.com">bhavyah418@gmail.com</a></p>
+    <form id="enq" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input name="name" placeholder="Your full name" required autocomplete="name">
+      <div class="row">
+        <input name="phone" type="tel" placeholder="Your phone number" required autocomplete="tel">
+        <input name="email" type="email" placeholder="Your email" required autocomplete="email">
+      </div>
+      <select name="matter" required>
+        <option value="" disabled selected>Type of matter</option>
+        <option>Civil</option><option>Criminal</option><option>Property and documentation</option>
+        <option>Corporate and commercial</option><option>Legal notice or drafting</option><option>Other</option>
+      </select>
+      <textarea name="details" rows="3" placeholder="Briefly describe your matter" required></textarea>
+      <label class="ok"><input type="checkbox" name="consent" required> I agree to be contacted about this enquiry.</label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="msg" role="status"></p>
+      <small>Sending this form does not create an advocate-client relationship. Please do not share confidential documents here.</small>
+    </form>
+  </div>
+</section>
+
+<div id="hint">Scroll to begin</div>
+
+<script>
+const T=8.6, clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const spacer=document.createElement('div');
+function size(){spacer.style.height=((T+1)*innerHeight)+'px'}
+document.body.appendChild(spacer);size();addEventListener('resize',size);
+
+const panels=[...document.querySelectorAll('.panel')].map(p=>({
+  el:p,s:+p.dataset.s,e:+p.dataset.e,fx:p.dataset.fx||'rise',step:+(p.dataset.step||.12),
+  kids:[...p.querySelectorAll('.st')]}));
+const drs=[...document.querySelectorAll('.dr')].filter(e=>e.id!=='frame'&&e.id!=='beam');
+const beam=document.getElementById('beam'),frame=document.getElementById('frame');
+const pl=document.getElementById('pl'),pr=document.getElementById('pr');
+const sc=document.getElementById('sc'),photo=document.getElementById('photo');
+const bar=document.getElementById('bar'),hint=document.getElementById('hint');
+const navBtns=[...document.querySelectorAll('nav button')];
+const get=id=>panels.find(p=>p.el.id===id);
+
+window.go=id=>{const p=get(id);scrollTo({top:(id==='intro'?0:p.s+.9)*innerHeight,behavior:reduce?'auto':'smooth'})};
+navBtns.forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function fx(type,t,el){
+  const k=1-t;
+  if(type==='fly')el.style.transform=`translateX(${60*k}px) rotateY(${-35*k}deg) scale(${.9+.1*t})`;
+  else if(type==='pop'){el.style.transform=`scale(${.6+.4*t})`;el.style.filter=`blur(${k*8}px)`}
+  else if(type==='drop')el.style.transform=`translateY(${-130*k}%)`;
+  else el.style.transform=`translateY(${30*k}px)`;
+  el.style.opacity=t;
+}
+let y=0,sy=0;
+function frameLoop(){
+  sy+=(y-sy)*(reduce?1:.12);
+  const d=clamp((sy-2.8)/.8);
+  drs.forEach(e=>e.style.strokeDashoffset=1-d);
+  sc.style.opacity=clamp((sy-2.8)/.4)*(1-clamp((sy-7.4)/.4));
+  photo.style.opacity=Math.min(1,(1-clamp((sy-2.6)/.5))+clamp((sy-7.6)/.5));
+  const calm=clamp((sy-6.4)/1.2);
+  const a=(11*Math.cos(sy*1.3)*(1-calm))*Math.PI/180;
+  const L=200,cx=300,cy=170,dx=L*Math.cos(a),dy=L*Math.sin(a);
+  beam.setAttribute('x1',cx-dx);beam.setAttribute('y1',cy-dy);
+  beam.setAttribute('x2',cx+dx);beam.setAttribute('y2',cy+dy);
+  beam.style.strokeDashoffset=1-d;
+  pl.setAttribute('transform',`translate(${cx-dx} ${cy-dy})`);
+  pr.setAttribute('transform',`translate(${cx+dx} ${cy+dy})`);
+  frame.style.strokeDashoffset=1-clamp((sy-7.9)/.6);
+  let active=null,best=.5;
+  panels.forEach(p=>{
+    const o=clamp((sy-p.s)/.3)*clamp((p.e-sy)/.3);
+    p.el.style.opacity=o;p.el.style.pointerEvents=o>.5?'auto':'none';
+    if(o>best){best=o;active=p.el.id}
+    p.kids.forEach((k,i)=>{
+      const t=clamp((sy-p.s-.05-i*p.step)/.3);
+      fx(k.dataset.fx||p.fx,t,k);
+    });
+  });
+  navBtns.forEach(b=>b.classList.toggle('on',b.dataset.go===active));
+  hint.style.opacity=clamp(1-sy/.3);
+  requestAnimationFrame(frameLoop);
+}
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  y=scrollY/innerHeight;
+  bar.style.width=(scrollY/max*100)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+frameLoop();
+document.getElementById('enq').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,m=document.getElementById('msg');
+  m.style.color='var(--muted)';m.textContent='Sending...';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok)throw 0;
+    f.reset();m.style.color='#4ade80';m.textContent='Thank you. Your enquiry has been sent. I will contact you soon.';
+  }catch(_){
+    m.style.color='#ff7a7a';m.textContent='Could not send. Please try again or email bhavyah418@gmail.com.';
+  }
+});
+</script>
+</body>
+</html>
